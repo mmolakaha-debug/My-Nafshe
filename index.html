@@ -1,616 +1,103 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>گام</title>
-
-  <!-- فونت فارسی وزیرمتن (اگر اینترنت نبود، فونت سیستم استفاده می‌شود) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- تنظیمات PWA: قابل نصب روی گوشی و کامپیوتر -->
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0e1420" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="گام" />
-  <link rel="apple-touch-icon" href="images/icon-192.png" />
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <link rel="alternate icon" href="images/icon-192.png" type="image/png" />
-
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="گام؛ برنامه‌ی روزانه برای ساختن آینده، یک قدم در هر روز.">
+  <title>گام | برنامه‌ی روزانه</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <!-- ========== نوار کناری (در موبایل تبدیل به نوار پایین می‌شود) ========== -->
-  <aside class="sidebar" aria-label="منوی اصلی">
-    <div class="brand">
-      <button class="brand-mark" id="userNameBtn" type="button" aria-label="تغییر نام کاربر" title="نام کاربر">👤</button>
-      <span class="brand-text" id="brandText">گام</span>
-    </div>
-
-    <nav class="nav" id="nav">
-      <button class="nav-item is-active" data-target="dashboard" aria-current="page">
-        <span class="nav-icon" aria-hidden="true">🏠</span><span class="nav-label">داشبورد</span>
-      </button>
-      <button class="nav-item" data-target="daily">
-        <span class="nav-icon" aria-hidden="true">📅</span><span class="nav-label">برنامه روزانه</span>
-      </button>
-      <button class="nav-item" data-target="calendar">
-        <span class="nav-icon" aria-hidden="true">📆</span><span class="nav-label">تقویم ۱۴۰۵</span>
-      </button>
-      <button class="nav-item" data-target="school">
-        <span class="nav-icon" aria-hidden="true">📚</span><span class="nav-label">مدرسه</span>
-      </button>
-      <button class="nav-item" data-target="coding">
-        <span class="nav-icon" aria-hidden="true">💻</span><span class="nav-label">برنامه‌نویسی</span>
-      </button>
-      <button class="nav-item" data-target="language">
-        <span class="nav-icon" aria-hidden="true">🌍</span><span class="nav-label">زبان</span>
-      </button>
-      <button class="nav-item" data-target="migration">
-        <span class="nav-icon" aria-hidden="true">🇫🇮</span><span class="nav-label">فنلاند</span>
-      </button>
-      <button class="nav-item" data-target="progress">
-        <span class="nav-icon" aria-hidden="true">📊</span><span class="nav-label">پیشرفت</span>
-      </button>
-      <button class="nav-item" data-target="settings">
-        <span class="nav-icon" aria-hidden="true">⚙️</span><span class="nav-label">تنظیمات</span>
-      </button>
-    </nav>
-
-    <div class="sidebar-foot">
-      <button class="btn btn-ghost btn-block" id="themeToggle" aria-label="تغییر حالت روشن و تاریک">
-        <span id="themeIcon" aria-hidden="true">☀️</span>
-        <span id="themeLabel">حالت روشن</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- ========== محتوای اصلی ========== -->
-  <main class="main" id="main">
-
-    <!-- ---------- داشبورد ---------- -->
-    <section class="view is-visible" id="dashboard" tabindex="-1">
-
-      <!-- بخش «امروز»: تاریخ شمسی، درصد پیشرفت، Streak، XP -->
-      <section class="card hero" aria-labelledby="heroGreeting">
-        <div class="hero-main">
-          <div class="hero-text">
-            <h1 class="page-title" id="heroGreeting">سلام 👋</h1>
-            <p class="hero-date" id="heroDate"></p>
-            <p class="page-sub" id="heroRoute">از نهم ← برنامه‌نویسی ← AI ← درآمد ← فنلاند</p>
-            <p class="summary-msg" id="summaryMessage">روزت را با یک کار کوچک شروع کن.</p>
-          </div>
-          <div class="ring" id="heroRing" role="img" aria-label="پیشرفت امروز">
-            <span class="ring-value" id="heroPct">۰٪</span>
-          </div>
-        </div>
-
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <span class="hero-stat-icon" aria-hidden="true">🔥</span>
-            <span class="hero-stat-value" id="heroStreak">۰</span>
-            <span class="hero-stat-label">روز پشت‌سرهم</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-icon" aria-hidden="true">⭐</span>
-            <span class="hero-stat-value" id="heroXp">۰</span>
-            <span class="hero-stat-label">XP</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-icon" aria-hidden="true">✅</span>
-            <span class="hero-stat-value" id="heroDone">۰</span>
-            <span class="hero-stat-label">انجام‌شده</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-icon" aria-hidden="true">📋</span>
-            <span class="hero-stat-value" id="heroLeft">۰</span>
-            <span class="hero-stat-label">باقی‌مانده</span>
-          </div>
-        </div>
-
-        <div class="hero-level">
-          <div class="hero-level-head">
-            <span id="heroLevel">Level ۱</span>
-            <span id="heroXpCaption"></span>
-          </div>
-          <div class="progress"><div class="progress-bar" id="heroXpBar" style="width:0%"></div></div>
-        </div>
-
-        <p class="page-quote">لازم نیست امروز آینده‌ات را بسازی؛ فقط امروز یک قدم جلو برو.</p>
-      </section>
-
-      <!-- دسترسی سریع -->
-      <section class="quick" aria-label="دسترسی سریع">
-        <button class="quick-btn" type="button" data-quick="task"><span class="quick-icon" aria-hidden="true">➕</span>افزودن کار</button>
-        <button class="quick-btn" type="button" data-quick="study"><span class="quick-icon" aria-hidden="true">📚</span>مطالعه</button>
-        <button class="quick-btn" type="button" data-quick="coding"><span class="quick-icon" aria-hidden="true">💻</span>برنامه‌نویسی</button>
-        <button class="quick-btn" type="button" data-quick="habit"><span class="quick-icon" aria-hidden="true">🏃</span>عادت</button>
-        <button class="quick-btn" type="button" data-quick="goal"><span class="quick-icon" aria-hidden="true">🎯</span>هدف</button>
-      </section>
-
-      <!-- برنامه امروز -->
-      <section class="card" aria-labelledby="todayTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="todayTitle">📅 برنامه امروز</h2>
-          <span class="head-actions">
-            <button class="btn btn-ghost btn-sm" type="button" data-quick="task">+ کار جدید</button>
-            <button class="btn btn-ghost btn-sm" id="resetDay">پاک کردن تیک‌ها</button>
-          </span>
-        </div>
-
-        <ul class="task-list" id="todayList"><!-- با جاوااسکریپت پر می‌شود --></ul>
-
-        <div class="progress" aria-hidden="true">
-          <div class="progress-bar" id="todayBar" style="width:0%"></div>
-        </div>
-        <p class="progress-caption" id="todayCaption">۰٪ از برنامه امروز</p>
-      </section>
-
-      <!-- تمرکز + عادت‌های امروز -->
-      <div class="dash-grid">
-        <section class="card focus-card" aria-labelledby="focusTitle" id="focusCard">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title" id="focusTitle">⏱️ تایمر تمرکز</h2>
-              <p class="focus-subtitle">مدتت را انتخاب کن و فقط روی یک کار تمرکز کن.</p>
-            </div>
-            <span class="badge" id="focusBadge">۰ جلسه امروز</span>
-          </div>
-          <div class="mode-toggle focus-presets" id="focusModes" role="group" aria-label="مدت تمرکز">
-            <button class="mode-btn" type="button" data-focus-min="5">۵ دقیقه</button>
-            <button class="mode-btn" type="button" data-focus-min="10">۱۰ دقیقه</button>
-            <button class="mode-btn" type="button" data-focus-min="15">۱۵ دقیقه</button>
-            <button class="mode-btn is-active" type="button" data-focus-min="25">۲۵ دقیقه</button>
-            <button class="mode-btn" type="button" data-focus-min="30">۳۰ دقیقه</button>
-            <button class="mode-btn" type="button" data-focus-min="45">۴۵ دقیقه</button>
-            <button class="mode-btn" type="button" data-focus-min="50">۵۰ دقیقه</button>
-            <button class="mode-btn" type="button" data-focus-min="60">۶۰ دقیقه</button>
-          </div>
-          <div class="focus-custom">
-            <label for="focusCustomMinutes">زمان دلخواه</label>
-            <div class="focus-custom-row">
-              <input id="focusCustomMinutes" type="number" min="1" max="180" step="1" inputmode="numeric" placeholder="۱ تا ۱۸۰ دقیقه" />
-              <button class="btn btn-ghost" type="button" id="focusCustomApply">اعمال</button>
-            </div>
-            <p class="focus-custom-hint">از ۱ تا ۱۸۰ دقیقه</p>
-          </div>
-          <div class="focus-visual" id="focusVisual" aria-live="polite">
-            <div class="focus-ring" id="focusRing">
-              <div class="focus-ring-inner">
-                <span class="focus-status" id="focusStatus">آماده</span>
-                <p class="focus-time" id="focusTime">۲۵:۰۰</p>
-                <span class="focus-min-label" id="focusMinLabel">۲۵ دقیقه</span>
-              </div>
-            </div>
-          </div>
-          <div class="focus-actions">
-            <button class="btn btn-primary" type="button" id="focusStart">شروع</button>
-            <button class="btn btn-ghost" type="button" id="focusPause" disabled>توقف</button>
-            <button class="btn btn-ghost" type="button" id="focusReset">از نو</button>
-          </div>
-          <p class="progress-caption" id="focusMsg" role="status" aria-live="polite"></p>
-        </section>
-
-        <section class="card" aria-labelledby="habitTodayTitle" id="habitTodayCard">
-          <div class="card-head">
-            <h2 class="card-title" id="habitTodayTitle">🏃 عادت‌های امروز</h2>
-            <span class="badge" id="habitTodayBadge">۰ از ۰</span>
-          </div>
-          <ul class="task-list" id="habitToday"><!-- با جاوااسکریپت پر می‌شود --></ul>
-        </section>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="گام، صفحه اصلی">
+        <span class="brand-mark">گ</span>
+        <span><strong>گام</strong><small>هر روز، یک قدم جلوتر</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="local-badge"><i></i> ذخیره روی همین دستگاه</span>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="تغییر تم">☼</button>
       </div>
+    </header>
 
-      <!-- خلاصه برنامه روزانه ساعتی -->
-      <section class="card" aria-labelledby="dashDailyTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="dashDailyTitle">🕒 برنامه ساعتی</h2>
-          <span class="badge" id="dashScheduleModeBadge">روز مدرسه</span>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">مسیر بلندمدت، قدم‌های کوچک</p>
+          <h1>قرار نیست هر روز عالی باشی؛<br><span>فقط ادامه بده.</span></h1>
+          <p class="hero-sub">این برنامه برای نزدیک‌شدن به هدف‌های تحصیلی، زبان و برنامه‌نویسی ساخته شده؛ نه برای سرزنش‌کردن روزهای سخت.</p>
         </div>
-        <div class="progress"><div class="progress-bar" id="dashScheduleBar" style="width:0%"></div></div>
-        <p class="progress-caption" id="dashScheduleCaption">۰٪ از برنامه ساعتی امروز</p>
-        <button class="btn btn-ghost btn-sm" id="goDailyBtn">مشاهده برنامه کامل روز</button>
+        <div class="date-card">
+          <span class="date-label">امروز</span>
+          <strong id="todayDate">—</strong>
+          <span id="todayWeekday">—</span>
+        </div>
       </section>
 
-      <!-- درس‌ها (خلاصه) -->
-      <section class="card" aria-labelledby="dashSchoolTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="dashSchoolTitle">📚 وضعیت درس‌ها</h2>
-          <span class="badge" id="dashSchoolAvg">میانگین ۰٪</span>
-        </div>
-        <div class="mini-bars" id="dashSchool"><!-- با جاوااسکریپت پر می‌شود --></div>
-        <button class="btn btn-ghost btn-sm" type="button" id="goSchoolBtn">تنظیم پیشرفت درس‌ها</button>
-      </section>
-
-      <!-- کارت‌های اطلاعات ثابت -->
-      <div class="stat-grid">
-        <article class="stat">
-          <span class="stat-icon" aria-hidden="true">🎯</span>
-          <p class="stat-label">هدف معدل</p>
-          <p class="stat-value">۱۸+</p>
+      <section class="dashboard-grid" aria-label="وضعیت امروز">
+        <article class="progress-card panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">پیشرفت امروز</p><h2 id="progressTitle">شروع کنیم؟</h2></div>
+            <strong class="percent" id="progressPercent">۰٪</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-meta"><span id="progressCount">۰ از ۰ کار انجام‌شده</span><span id="progressMinutes">۰ دقیقه از ۰ دقیقه</span></div>
         </article>
-        <article class="stat">
-          <span class="stat-icon" aria-hidden="true">💻</span>
-          <p class="stat-label">مسیر</p>
-          <p class="stat-value">Software / AI</p>
+        <article class="focus-card panel">
+          <p class="eyebrow">یادآوری امروز</p>
+          <p class="focus-quote" id="dailyMessage">شروع کوچک، از برنامه‌ی بی‌نقصی که اجرا نمی‌شود بهتر است.</p>
+          <span class="focus-foot">روزهای جاافتاده را جبران نکن؛ فقط از امروز ادامه بده.</span>
         </article>
-        <article class="stat">
-          <span class="stat-icon" aria-hidden="true">🇫🇮</span><p class="stat-label">هدف مهاجرت</p><p class="stat-value">فنلاند 🇫🇮</p>
+      </section>
+
+      <section class="plan-section">
+        <div class="section-heading plan-heading">
+          <div><p class="eyebrow">چک‌لیست روزانه</p><h2>برنامه‌ی امروز</h2><p class="muted">حالت مناسب انرژی امروزت را انتخاب کن.</p></div>
+          <div class="date-navigation">
+            <button class="small-button" id="prevDay" type="button" aria-label="روز قبل">→</button>
+            <button class="today-button" id="goToday" type="button">رفتن به امروز</button>
+            <button class="small-button" id="nextDay" type="button" aria-label="روز بعد">←</button>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="group" aria-label="حالت برنامه">
+          <button type="button" class="mode-button active" data-mode="full"><strong>۳ ساعت</strong><span>برنامه‌ی کامل</span></button>
+          <button type="button" class="mode-button" data-mode="light"><strong>۹۰ دقیقه</strong><span>روز شلوغ</span></button>
+          <button type="button" class="mode-button" data-mode="minimum"><strong>۲۰ دقیقه</strong><span>حداقلِ قابل‌قبول</span></button>
+        </div>
+
+        <div class="task-groups" id="taskGroups"></div>
+        <div class="day-note panel">
+          <label for="dayNote">یادداشت کوتاه امروز <span>اختیاری</span></label>
+          <textarea id="dayNote" rows="2" maxlength="500" placeholder="امروز چه چیزی یاد گرفتم؟ فردا چه کاری را ساده‌تر انجام بدهم؟"></textarea>
+          <div class="note-footer"><span id="noteStatus">ذخیره‌ی خودکار</span><button class="text-button" id="clearDay" type="button">پاک‌کردن تیک‌های این روز</button></div>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel week-panel">
+          <div class="section-heading"><div><p class="eyebrow">نگاه هفتگی</p><h2>این هفته</h2></div><span class="week-total" id="weekTotal">۰ روز فعال</span></div>
+          <div class="week-days" id="weekDays"></div>
+          <p class="muted week-caption">روز فعال یعنی حداقل یک کار را انجام داده‌ای؛ همین هم ارزشمند است.</p>
         </article>
-        <article class="stat">
-          <span class="stat-icon" aria-hidden="true">📚</span>
-          <p class="stat-label">وضعیت فعلی</p>
-          <p class="stat-value" id="statCurrentGrade">پایه نهم</p>
+        <article class="panel principles-panel">
+          <p class="eyebrow">قانون‌های گام</p>
+          <h2>پیوستگی، نه کمال‌گرایی</h2>
+          <ul>
+            <li>اگر وقت کم داشتی، حالت ۹۰ دقیقه یا ۲۰ دقیقه را انتخاب کن.</li>
+            <li>اگر یک روز انجام نشد، فردا از نو شروع کن؛ بدهی درسی نساز.</li>
+            <li>در هفته‌های امتحان، مدرسه اولویت دارد و برنامه قابل سبک‌کردن است.</li>
+          </ul>
         </article>
-        <article class="stat">
-          <span class="stat-icon" aria-hidden="true">✅</span>
-          <p class="stat-label">درصد پیشرفت کل</p>
-          <p class="stat-value"><span id="statOverall">۰</span>٪</p>
-        </article>
-      </div>
-
-      <!-- مسیر شخصی -->
-      <section class="card journey-card" aria-labelledby="journeyTitle">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title" id="journeyTitle">🗺️ مسیر تو</h2>
-            <p class="journey-sub">هر قدم کوچک، تو را به مرحله بعد نزدیک‌تر می‌کند.</p>
-          </div>
-          <span class="badge">۲۰۲۶ → 🚀</span>
-        </div>
-        <div class="journey-track">
-          <div class="journey-step is-current">
-            <span class="journey-dot">🎓</span>
-            <strong id="journeyGrade">نهم</strong>
-            <small>پایه و معدل</small>
-          </div>
-          <div class="journey-line"></div>
-          <div class="journey-step">
-            <span class="journey-dot">🐍</span>
-            <strong>Python</strong>
-            <small>پایه برنامه‌نویسی</small>
-          </div>
-          <div class="journey-line"></div>
-          <div class="journey-step">
-            <span class="journey-dot">🤖</span>
-            <strong>AI</strong>
-            <small>ML · Deep Learning</small>
-          </div>
-          <div class="journey-line"></div>
-          <div class="journey-step">
-            <span class="journey-dot">💻</span>
-            <strong>پروژه و درآمد</strong>
-            <small>Portfolio · تجربه واقعی</small>
-          </div>
-          <div class="journey-line"></div>
-          <div class="journey-step">
-            <span class="journey-dot">🇫🇮</span>
-            <strong>فنلاند</strong>
-            <small>تحصیل / کار</small>
-          </div>
-        </div>
       </section>
-
-      <!-- دستاوردها -->
-      <section class="card achievements-card" aria-labelledby="achievementsTitle">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title" id="achievementsTitle">🏆 دستاوردها</h2>
-            <p class="journey-sub">چیزهایی که ارزش ثبت شدن دارند.</p>
-          </div>
-        </div>
-        <div class="achievement-grid">
-          <div class="achievement is-unlocked"><span>🌱</span><div><strong>شروع کردی</strong><small>اولین قدم ثبت شد</small></div></div>
-          <div class="achievement is-unlocked"><span>💻</span><div><strong>اولین سایت</strong><small>HTML را شروع کردی</small></div></div>
-          <div class="achievement"><span>🔥</span><div><strong>هفت روز</strong><small>۷ روز پشت‌سرهم</small></div></div>
-          <div class="achievement"><span>🚀</span><div><strong>اولین پروژه</strong><small>یک پروژه واقعی</small></div></div>
-          <div class="achievement"><span>⭐</span><div><strong>۱۰۰۰ XP</strong><small>رسیدن به ۱۰۰۰ XP</small></div></div>
-          <div class="achievement"><span>🏆</span><div><strong>نسخه بهتر</strong><small>یک ماه پیوسته</small></div></div>
-        </div>
-      </section>
-
-      <!-- حالت اضطراری -->
-      <section class="card card-soft" aria-labelledby="sosTitle">
-        <h2 class="card-title" id="sosTitle">🆘 روزهای بی‌انگیزگی</h2>
-        <p class="card-text">اگر امروز انرژی نداری، برنامه را حذف نکن؛ کوچکَش کن.</p>
-        <ul class="mini-list">
-          <li>۱۰ دقیقه مهم‌ترین درس امروز</li>
-          <li>۱۰ دقیقه Python / برنامه‌نویسی</li>
-        </ul>
-        <button class="btn btn-primary" id="emergencyBtn">امروز فقط همین</button>
-      </section>
-    </section>
-
-    <!-- ---------- برنامه روزانه ---------- -->
-    <section class="view" id="daily" tabindex="-1">
-      <header class="page-head">
-        <h1 class="page-title">📅 برنامه روزانه</h1>
-        <p class="page-sub" id="dailySubtitle">برنامه ساعتی ساخته‌شده مخصوص شرایط تو</p>
-      </header>
-
-      <!-- انتخاب روز مدرسه / تعطیل -->
-      <section class="card" aria-labelledby="modeTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="modeTitle">امروز چه روزی است؟</h2>
-          <button class="btn btn-ghost btn-sm" id="resetSchedule">شروع دوباره برنامه امروز</button>
-        </div>
-        <div class="mode-toggle" id="scheduleModeToggle" role="group" aria-label="نوع روز">
-          <button class="mode-btn" type="button" data-mode="school">📚 روز مدرسه</button>
-          <button class="mode-btn" type="button" data-mode="holiday">🌤️ روز تعطیل</button>
-        </div>
-      </section>
-
-      <!-- برنامه هفتگی مدرسه — جدول دقیق PDF -->
-      <section class="card weekly-school-card" aria-labelledby="weeklySchoolTitle">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title" id="weeklySchoolTitle">🏫 برنامه هفتگی نهم ۲</h2>
-            <p class="school-hint" id="weeklySchoolTodayHint">دقیقاً بر اساس جدول برنامه هفتگی نهم ۲</p>
-          </div>
-          <span class="badge" id="weeklySchoolDayBadge">امروز</span>
-        </div>
-        <div class="school-timetable-wrap">
-          <table class="school-timetable" id="weeklyTimetable" aria-label="برنامه هفتگی نهم ۲">
-            <thead>
-              <tr>
-                <th>روز</th>
-                <th>زنگ ۱</th>
-                <th>زنگ ۲</th>
-                <th>زنگ ۳</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="weekly-study-note" id="weeklyStudyNote"></p>
-      </section>
-
-      <!-- پیشرفت کلی امروز -->
-      <section class="card card-summary" aria-label="پیشرفت امروز">
-        <p class="summary-msg" id="scheduleTopCaption">پیشرفت امروز: ۰٪</p>
-        <div class="progress"><div class="progress-bar" id="scheduleBar" style="width:0%"></div></div>
-      </section>
-
-      <!-- بلوک‌های ساعتی -->
-      <div id="scheduleBlocks"><!-- با جاوااسکریپت پر می‌شود --></div>
-    </section>
-
-    <!-- ---------- تقویم ۱۴۰۵ ---------- -->
-    <section class="view" id="calendar" tabindex="-1">
-      <header class="page-head">
-        <h1 class="page-title">📆 تقویم ۱۴۰۵</h1>
-        <p class="page-sub">تقویم رسمی سال ۱۴۰۵ با تعطیلات رسمی و روزهای هفته</p>
-      </header>
-
-      <section class="card cal-legend" aria-label="راهنمای وضعیت روزها">
-        <span class="cal-legend-item"><i class="cal-dot cal-dot--today" aria-hidden="true"></i>امروز</span>
-        <span class="cal-legend-item"><i class="cal-dot cal-dot--selected" aria-hidden="true"></i>انتخاب‌شده</span>
-        <span class="cal-legend-item"><i class="cal-dot cal-dot--holiday" aria-hidden="true"></i>تعطیل رسمی</span>
-        <span class="cal-legend-item"><i class="cal-dot cal-dot--normal" aria-hidden="true"></i>روز عادی</span>
-        <span class="cal-legend-item"><i class="cal-dot cal-dot--has" aria-hidden="true"></i>دارای برنامه</span>
-      </section>
-
-      <section class="card cal-detail" id="calendarDetail" hidden></section>
-
-      <section class="card cal-insights" aria-label="وضعیت روزها">
-        <div class="card-head">
-          <div>
-            <h2 class="card-title">✨ وضعیت روزها</h2>
-            <p class="school-hint">یک نگاه سریع به روند روزهای ثبت‌شده‌ات.</p>
-          </div>
-          <span class="badge" id="calendarYearScore">۰٪</span>
-        </div>
-        <div class="cal-insight-grid">
-          <div><strong id="calDoneDays">۰</strong><small>روز ثبت‌شده</small></div>
-          <div><strong id="calGoodDays">۰</strong><small>روزهای پربازده</small></div>
-          <div><strong id="calCurrentStreak">۰</strong><small>زنجیره فعلی</small></div>
-          <div><strong id="calMonthScore">۰٪</strong><small>امتیاز این ماه</small></div>
-        </div>
-      </section>
-
-      <div id="calendarMonths"><!-- با جاوااسکریپت پر می‌شود --></div>
-    </section>
-
-    <!-- ---------- مدرسه ---------- -->
-    <section class="view" id="school" tabindex="-1">
-      <header class="page-head"><h1 class="page-title">📚 مرکز مدرسه</h1><p class="page-sub" id="schoolSubtitle">برنامه‌ریزی اختصاصی پایه نهم</p></header>
-      <section class="school-overview">
-        <div class="card school-hero-card"><div><span class="eyebrow">🎯 هدف سال</span><h2 class="school-big-title">معدل <span id="schoolGoalDisplay">۱۸.۵</span>+</h2><p class="card-text">تمرکز روی درس‌های ضعیف‌تر، بدون حذف تفریح و برنامه‌نویسی.</p></div><div class="school-grade-ring" id="schoolGradeRing"><span id="schoolGradePct">۰٪</span><small>آمادگی</small></div></div>
-        <div class="school-kpis"><div class="card school-kpi"><span>📊</span><strong id="schoolAvg">۰٪</strong><small>آمادگی درسی</small></div><div class="card school-kpi"><span>📝</span><strong id="schoolGradeAvg">—</strong><small>میانگین نمره‌ها</small></div><div class="card school-kpi"><span>📚</span><strong id="schoolGradesCount">۰</strong><small>نمره ثبت‌شده</small></div></div>
-      </section>
-      <section class="card school-mission-card"><div class="card-head"><div><h2 class="card-title">🎯 مأموریت امروز</h2><p class="school-mission-sub" id="schoolMissionHint">بر اساس ضعیف‌ترین درس انتخاب می‌شود.</p></div><span class="badge" id="schoolMissionXp">+۲۰ XP</span></div><div class="school-mission"><div class="mission-icon" id="schoolMissionIcon">📐</div><div class="mission-body"><strong id="schoolMissionTitle">ریاضی</strong><span id="schoolMissionText">۲۵ دقیقه تمرین</span></div><button class="btn btn-primary" id="schoolMissionStart" type="button">شروع</button></div></section>
-      <section class="card"><div class="card-head"><div><h2 class="card-title">📈 وضعیت درس‌ها</h2><p class="school-hint">پیشرفت هر درس را هر وقت خواستی تنظیم کن.</p></div><span class="badge" id="dashSchoolAvg2">میانگین ۰٪</span></div><div class="school-subject-grid" id="schoolSubjectCards"></div></section>
-      <section class="card table-card"><div class="card-head"><div><h2 class="card-title">📝 نمره‌ها</h2><p class="school-hint">تا ۳ نمره برای هر درس ثبت کن.</p></div><span class="badge" id="schoolGradesBadge">۰ نمره</span></div><div class="school-grade-table" id="schoolGradesTable"></div></section>
-      <section class="card"><div class="card-head"><div><h2 class="card-title">📅 برنامه هفتگی</h2><p class="school-hint">برای هر روز یک مطالعه اصلی ثبت کن.</p></div><button class="btn btn-ghost btn-sm" id="schoolResetWeek" type="button">هفته جدید</button></div><div class="school-week" id="schoolWeek"></div></section>
-      <section class="card weekly-timetable-card">
-        <div class="card-head"><div><h2 class="card-title">🏫 برنامه هفتگی نهم ۲</h2><p class="school-hint">جدول دقیق برنامه هفتگی مدرسه</p></div><span class="badge">نهم ۲</span></div>
-        <div class="school-timetable-wrap">
-          <table class="school-timetable" id="schoolWeeklyClassSchedule" aria-label="برنامه هفتگی نهم ۲">
-            <thead><tr><th>روز</th><th>زنگ ۱</th><th>زنگ ۲</th><th>زنگ ۳</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </section>
-      <section class="card"><div class="card-head"><div><h2 class="card-title">🧠 اولویت هوشمند</h2><p class="school-hint">درس‌های ضعیف‌تر بالاتر نمایش داده می‌شوند.</p></div></div><div class="school-priority-list" id="schoolPriorityList"></div></section>
-    </section>
-
-    <!-- ---------- برنامه‌نویسی ---------- -->
-    <section class="view" id="coding" tabindex="-1">
-  <header class="page-head"><h1 class="page-title">💻 برنامه‌نویسی و AI</h1><p class="page-sub">مسیر اصلی تو برای ساخت مهارت، پروژه و آماده‌شدن برای آینده.</p></header>
-  <section class="card"><div class="card-head"><div><h2 class="card-title">🎯 کاری که باید انجام بدهم</h2><p class="card-text">از پایه شروع کن، مرحله‌به‌مرحله جلو برو و در هر مرحله پروژه واقعی بساز.</p></div><span class="badge">Software / AI</span></div>
-    <div class="roadmap-list">
-      <div class="roadmap-step is-current"><span class="roadmap-num">۱</span><div><strong>HTML + CSS + JavaScript</strong><small>پایه وب و منطق برنامه‌نویسی</small></div></div>
-      <div class="roadmap-step"><span class="roadmap-num">۲</span><div><strong>Python</strong><small>زبان اصلی مسیر AI و پروژه‌های نرم‌افزاری</small></div></div>
-      <div class="roadmap-step"><span class="roadmap-num">۳</span><div><strong>Git + GitHub + Linux</strong><small>ابزارهای ضروری کار حرفه‌ای</small></div></div>
-      <div class="roadmap-step"><span class="roadmap-num">۴</span><div><strong>NumPy + Pandas + SQL</strong><small>داده، تحلیل و کار با پایگاه داده</small></div></div>
-      <div class="roadmap-step"><span class="roadmap-num">۵</span><div><strong>ریاضی و آمار</strong><small>جبر، احتمال، آمار و مبانی جبر خطی موردنیاز AI</small></div></div>
-      <div class="roadmap-step"><span class="roadmap-num">۶</span><div><strong>Machine Learning</strong><small>مدل‌ها، آموزش، ارزیابی و پروژه با Scikit-learn</small></div></div>
-      <div class="roadmap-step"><span class="roadmap-num">۷</span><div><strong>Deep Learning</strong><small>شبکه‌های عصبی و PyTorch</small></div></div>
-      <div class="roadmap-step"><span class="roadmap-num">۸</span><div><strong>Generative AI</strong><small>LLM، API، Embedding، RAG، Vector Database و Agentها</small></div></div>
-      <div class="roadmap-step"><span class="roadmap-num">۹</span><div><strong>پروژه و رزومه</strong><small>پروژه واقعی، GitHub، Portfolio و آماده‌شدن برای تحصیل/کار</small></div></div>
-    </div>
-  </section>
-</section>
-
-    <!-- ---------- زبان ---------- -->
-    <section class="view" id="language" tabindex="-1">
-      <header class="page-head">
-        <h1 class="page-title">🌍 زبان</h1>
-        <p class="page-sub">انگلیسی اولویت اصلی است؛ فنلاندی را آرام و مرحله‌ای اضافه کن</p>
-      </header>
-
-      <section class="card" aria-labelledby="enTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="enTitle">🇬🇧 English</h2>
-          <span class="badge" id="enBadge">۰٪</span>
-        </div>
-        <p class="card-text">هدف: حفظ سطح خوب انگلیسی</p>
-        <ul class="task-list" id="englishList"></ul>
-      </section>
-
-      <section class="card" aria-labelledby="deTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="deTitle">🇫🇮 Finnish</h2>
-          <span class="badge" id="deBadge">۰٪</span>
-        </div>
-        <p class="card-text">هدف: آشنایی مرحله‌ای با زبان فنلاندی؛ انگلیسی همچنان اولویت اصلی است.</p>
-        <div class="accordion" id="germanLevels"><!-- سطوح A1 تا B1 --></div>
-      </section>
-    </section>
-
-    <!-- ---------- مهاجرت ---------- -->
-    <section class="view" id="migration" tabindex="-1">
-  <header class="page-head"><h1 class="page-title">🇫🇮 مهاجرت به فنلاند</h1><p class="page-sub">هدف کلی: آماده‌شدن برای تحصیل و کار در حوزه کامپیوتر و AI و در صورت مناسب بودن شرایط، مهاجرت به فنلاند.</p></header>
-  <section class="card"><div class="card-head"><div><h2 class="card-title">🇫🇮 درباره فنلاند</h2><p class="card-text">فنلاند فعلاً مقصد هدف من است؛ کشوری توسعه‌یافته با مسیرهای آموزشی و کاری مرتبط با فناوری. هزینه زندگی و شهریه می‌تواند بالا باشد، پس باید از چند سال قبل برای مهارت، زبان، تحصیل و منابع مالی آماده شوم. قوانین مهاجرت تا زمان اقدام من ممکن است تغییر کنند.</p></div><span class="badge">هدف فعلی</span></div></section>
-  <section class="card"><div class="card-head"><h2 class="card-title">🧭 برای رسیدن به این هدف چه کار کنم؟</h2></div>
-    <div class="migration-actions">
-      <div class="migration-action"><span>۱</span><strong>دیپلم و نمرات خوب</strong><small>مدرسه را در حد خوب نگه دار.</small></div>
-      <div class="migration-action"><span>۲</span><strong>English</strong><small>زبان را به سطح مناسب برای تحصیل و کار برسان.</small></div>
-      <div class="migration-action"><span>۳</span><strong>Python و AI</strong><small>مهارت واقعی و پروژه بساز.</small></div>
-      <div class="migration-action"><span>۴</span><strong>GitHub و رزومه</strong><small>پروژه‌ها و پیشرفتت را قابل ارائه کن.</small></div>
-      <div class="migration-action"><span>۵</span><strong>مسیر تحصیلی</strong><small>در زمان مناسب شرایط دانشگاه‌ها و رشته‌های مرتبط را بررسی کن.</small></div>
-      <div class="migration-action"><span>۶</span><strong>هزینه و قوانین</strong><small>نزدیک زمان اقدام، شهریه، تمکن مالی و قوانین همان سال را بررسی کن.</small></div>
-    </div>
-  </section>
-  <section class="card card-soft"><h2 class="card-title">💶 وضعیت مالی فعلی</h2><p class="card-text">طبق اطلاعات رسمی فعلی، شهریه برنامه‌های انگلیسی‌زبان کارشناسی و ارشد برای دانشجویان خارج از EU/EEA معمولاً €9,000 تا €20,000 در سال است و هزینه زندگی حدود €900 تا €1,200 در ماه برآورد می‌شود. کار دانشجویی ممکن است، اما نباید برنامه مالی اصلی روی آن بنا شود.</p></section>
-</section>
-
-    <!-- ---------- پیشرفت ---------- -->
-    <section class="view" id="progress" tabindex="-1">
-      <header class="page-head">
-        <h1 class="page-title">📊 پیشرفت</h1>
-        <p class="page-sub">آمار، XP، سطح و عادت‌های ماه</p>
-      </header>
-
-      <section class="card" aria-labelledby="statsTitle">
-        <h2 class="card-title" id="statsTitle">📈 آمار</h2>
-        <div class="stats-list" id="statsList"><!-- با جاوااسکریپت پر می‌شود --></div>
-        <p class="card-text stats-sub">درصد عادت‌های انجام‌شده در ۷ روز اخیر</p>
-        <div class="week-bars" id="weekBars"><!-- با جاوااسکریپت پر می‌شود --></div>
-      </section>
-
-      <section class="card" aria-labelledby="xpTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="xpTitle">سطح و XP</h2>
-          <span class="badge" id="levelBadge">Level 1 — شروع</span>
-        </div>
-        <p class="card-text"><span id="xpValue">۰</span> XP</p>
-        <div class="progress"><div class="progress-bar" id="xpBar" style="width:0%"></div></div>
-        <p class="progress-caption" id="xpCaption">تا سطح بعد</p>
-      </section>
-
-      <section class="card" aria-labelledby="habitTitle">
-        <div class="card-head">
-          <h2 class="card-title" id="habitTitle">🗓️ عادت‌های این ماه</h2>
-          <span class="badge" id="habitBadge">۰٪</span>
-        </div>
-        <p class="card-text" id="habitMonth"></p>
-        <div class="habit-scroll">
-          <table class="habit-table">
-            <caption class="sr-only">جدول عادت‌های ماهانه</caption>
-            <thead><tr id="habitHead"></tr></thead>
-            <tbody id="habitBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="ovTitle">
-        <h2 class="card-title" id="ovTitle">پیشرفت کلی مسیر</h2>
-        <div class="progress"><div class="progress-bar" id="overallBar" style="width:0%"></div></div>
-        <p class="progress-caption" id="overallCaption">۰٪</p>
-      </section>
-    </section>
-
-    <!-- ---------- تنظیمات ---------- -->
-    <section class="view" id="settings" tabindex="-1">
-      <header class="page-head"><h1 class="page-title">⚙️ تنظیمات</h1><p class="page-sub">ظاهر، پشتیبان‌گیری و همگام‌سازی اطلاعات بین دستگاه‌ها</p></header>
-      <section class="card"><h2 class="card-title">ظاهر</h2><p class="card-text">حالت تاریک یا روشن را انتخاب کن.</p><button class="btn btn-ghost" id="themeToggle2" type="button">تغییر حالت روشن / تاریک</button></section>
-      <section class="card"><h2 class="card-title">روز</h2><p class="card-text">تیک‌های برنامه امروز پاک می‌شوند و XP همان کارها هم کم می‌شود. Streak دست‌نخورده می‌ماند.</p><button class="btn btn-ghost" id="resetDay2" type="button">پاک کردن پیشرفت امروز</button></section>
-      <section class="card" id="installCard" hidden><h2 class="card-title">نصب روی دستگاه</h2><p class="card-text">برنامه مثل یک اپ جدا باز می‌شود؛ بدون نوار آدرس و بدون نیاز به اینترنت.</p><button class="btn btn-primary" id="installBtn" type="button">نصب برنامه</button></section>
-      <section class="card"><h2 class="card-title">پشتیبان‌گیری</h2><p class="card-text">برای یک نسخه آفلاین از اطلاعاتت، فایل پشتیبان بگیر.</p><div class="project-actions"><button class="btn btn-ghost" id="exportBtn" type="button">گرفتن فایل پشتیبان</button><label class="btn btn-ghost" for="importFile">بازگرداندن از فایل</label><input type="file" id="importFile" accept="application/json" class="sr-only" /></div></section>
-      <section class="card" id="syncCard"><div class="card-head"><h2 class="card-title">☁️ همگام‌سازی</h2><span class="sync-status" id="syncStatus">⚪ متصل نیست</span></div><p class="card-text">اطلاعاتت را بین گوشی و کامپیوتر همگام کن. فقط یک Sync Code لازم است؛ ایمیل و رمز عبور نمی‌خواهد.</p>
-        <div class="sync-info" id="syncCodeBox" hidden><div class="sync-code-label">کد همگام‌سازی این دستگاه</div><div class="sync-code-row"><code id="syncCode">------</code><button class="btn btn-ghost btn-sm" id="copySyncCode" type="button">📋 کپی</button></div><p class="sync-hint">این کد را فقط برای دستگاهی که می‌خواهی به همین اطلاعات وصل شود استفاده کن.</p></div>
-        <div class="project-actions sync-actions"><button class="btn btn-primary" id="createSyncBtn" type="button">🆕 ساخت Sync Code</button><button class="btn btn-ghost" id="connectSyncBtn" type="button">🔗 اتصال دستگاه</button><button class="btn btn-ghost" id="syncNowBtn" type="button">🔄 همگام‌سازی</button></div>
-      </section>
-      <section class="card"><h2 class="card-title">پاک کردن همه اطلاعات</h2><p class="card-text">همه چیز (تیک‌ها، XP، پروژه‌ها، عادت‌ها) حذف می‌شود و سایت به حالت اول برمی‌گردد.</p><button class="btn btn-danger" id="resetAll" type="button">پاک کردن همه اطلاعات</button></section>
-    </section>
-    <style>#syncCard .sync-status{font-size:.82rem;opacity:.9;white-space:nowrap}#syncCard .sync-info{margin-top:1rem;padding:1rem;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:18px;background:rgba(255,255,255,.04)}#syncCard .sync-code-row{display:flex;align-items:center;gap:.7rem;margin-top:.55rem}#syncCard #syncCode{flex:1;font-size:1.35rem;letter-spacing:.18em;text-align:center;direction:ltr;padding:.7rem;border-radius:14px;background:rgba(0,0,0,.14);user-select:all}@media(max-width:600px){#syncCard .sync-actions{display:grid;grid-template-columns:1fr}}</style>
-
-  </main>
-
-  <!-- پنجره افزودن کار -->
-  <dialog class="dialog" id="taskDialog" aria-labelledby="taskDialogTitle">
-    <form id="taskForm" class="form-grid">
-      <h2 class="card-title field-wide" id="taskDialogTitle">افزودن کار به برنامه امروز</h2>
-      <div class="field field-wide">
-        <label for="taskTitle">عنوان</label>
-        <input id="taskTitle" type="text" required maxlength="60" placeholder="مثلاً تمرین فصل ۳ ریاضی" />
-      </div>
-      <div class="field">
-        <label for="taskCat">دسته</label>
-        <select id="taskCat">
-          <option value="درس">درس</option>
-          <option value="برنامه‌نویسی">برنامه‌نویسی</option>
-          <option value="زبان">زبان</option>
-          <option value="هدف">هدف</option>
-          <option value="سایر">سایر</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="taskMinutes">زمان (دقیقه)</label>
-        <input id="taskMinutes" type="number" min="5" max="240" step="5" value="20" />
-      </div>
-      <div class="field field-wide dialog-actions">
-        <button class="btn btn-primary" type="submit">افزودن</button>
-        <button class="btn btn-ghost" type="button" id="taskCancel">انصراف</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- پیام کوتاه پایین صفحه -->
-  <dialog class="app-dialog" id="appDialog" aria-labelledby="appDialogTitle">
-    <form method="dialog" class="app-dialog-card" id="appDialogForm">
-      <div class="app-dialog-icon" id="appDialogIcon">✨</div>
-      <div class="app-dialog-content">
-        <h2 id="appDialogTitle">گام</h2>
-        <p id="appDialogMessage"></p>
-        <input id="appDialogInput" class="app-dialog-input" type="text" autocomplete="off" />
-      </div>
-      <div class="app-dialog-actions">
-        <button class="btn btn-ghost" id="appDialogCancel" value="cancel" type="submit">لغو</button>
-        <button class="btn btn-primary" id="appDialogConfirm" value="confirm" type="submit">تأیید</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="sync.js"></script>
+    </main>
+    <footer><span>گام · نسخه‌ی تازه</span><span>اطلاعاتت فقط در حافظه‌ی مرورگر همین دستگاه ذخیره می‌شود.</span></footer>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
