@@ -106,8 +106,8 @@
   function renderMode(){document.querySelectorAll(".mode-button").forEach(btn=>btn.classList.toggle("active",btn.dataset.mode===currentMode));}
   function renderNote(){ $("#dayNote").value=record().note||""; }
   function renderWeek(){
-    const base=parseDate(selectedDate);const day=base.getDay();const mondayOffset=(day+6)%7;const monday=new Date(base);monday.setDate(base.getDate()-mondayOffset);
-    const names=["د","س","چ","پ","ج","ش","ی"];const root=$("#weekDays");root.innerHTML="";let active=0;
+    const base=parseDate(selectedDate);const day=base.getDay();const mondayOffset=(day+1)%7;const monday=new Date(base);monday.setDate(base.getDate()-mondayOffset);
+    const names=["ش","ی","د","س","چ","پ","ج"];const root=$("#weekDays");root.innerHTML="";let active=0;
     for(let i=0;i<7;i++){const d=new Date(monday);d.setDate(monday.getDate()+i);const key=dateKey(d);const data=store.days[key];const has=data&&Object.values(data.done||{}).some(Boolean);if(has)active++;
       const el=document.createElement("button");el.type="button";el.className="week-day"+(has?" active":"")+(key===selectedDate?" selected":"");el.innerHTML="<span>"+names[i]+"</span><strong></strong><i></i>";el.querySelector("strong").textContent=new Intl.NumberFormat("fa-IR").format(d.getDate());el.addEventListener("click",()=>selectDate(key));root.append(el);
     }
